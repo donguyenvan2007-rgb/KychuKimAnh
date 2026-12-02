@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Tu Tiên - Chúc Mừng Kim Anh Đột Phá Tầng 19</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel, Playfair Display & Be Vietnam Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'ancient': ['"Playfair Display"', '"Cinzel"', 'serif'],
+                        'system': ['"Be Vietnam Pro"', 'sans-serif'],
+                    },
+                    colors: {
+                        jade: {
+                            950: '#040d10',
+                            900: '#07161b',
+                            800: '#0c242c',
+                            700: '#123642',
+                            500: '#10b981',
+                            400: '#34d399',
+                            300: '#6ee7b7',
+                        },
+                        gold: {
+                            600: '#b48a28',
+                            500: '#d4af37',
+                            400: '#f5d76e',
+                            300: '#fde68a',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 45s linear infinite',
+                        'spin-reverse-slow': 'spinReverse 60s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                        'shake-gather': 'shakeGather 0.15s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        spinReverse: {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.7', filter: 'drop-shadow(0 0 8px rgba(212, 175, 55, 0.5))' },
+                            '50%': { opacity: '1', filter: 'drop-shadow(0 0 20px rgba(52, 211, 153, 0.9))' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        shakeGather: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '25%': { transform: 'translate(-2px, 1px)' },
+                            '50%': { transform: 'translate(2px, -1px)' },
+                            '75%': { transform: 'translate(-1px, -2px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền huyền huyễn & hiệu ứng ánh sáng */
+        body {
+            background-color: #040d10;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 15% 70%, rgba(12, 36, 44, 0.8) 0%, transparent 60%);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Khung bảng hệ thống tu tiên */
+        .cultivation-panel {
+            background: linear-gradient(145deg, rgba(7, 22, 27, 0.88) 0%, rgba(12, 36, 44, 0.82) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            box-shadow: 
+                0 0 40px rgba(0, 0, 0, 0.8),
+                inset 0 0 25px rgba(16, 185, 129, 0.08),
+                0 0 18px rgba(212, 175, 55, 0.18);
+            position: relative;
+        }
+
+        /* Họa tiết góc cổ phong */
+        .corner-ornament {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: #f5d76e;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .corner-tl { top: -2px; left: -2px; border-top: 3px solid; border-left: 3px solid; border-top-left-radius: 10px; }
+        .corner-tr { top: -2px; right: -2px; border-top: 3px solid; border-right: 3px solid; border-top-right-radius: 10px; }
+        .corner-bl { bottom: -2px; left: -2px; border-bottom: 3px solid; border-left: 3px solid; border-bottom-left-radius: 10px; }
+        .corner-br { bottom: -2px; right: -2px; border-bottom: 3px solid; border-right: 3px solid; border-bottom-right-radius: 10px; }
+
+        /* Hiệu ứng chữ vàng kim ánh ngọc */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #fde68a, #d4af37, #f5d76e, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: shineText 4s linear infinite;
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+
+        /* Hiệu ứng lóe sáng khi đột phá */
+        .breakthrough-flash {
+            animation: screenFlash 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes screenFlash {
+            0% { background-color: rgba(245, 215, 110, 0); }
+            18% { background-color: rgba(253, 230, 138, 0.85); }
+            45% { background-color: rgba(52, 211, 153, 0.35); }
+            100% { background-color: rgba(245, 215, 110, 0); }
+        }
+
+        /* Cuộn thư lời chúc */
+        .ancient-scroll {
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(16, 185, 129, 0.06) 50%, rgba(212, 175, 55, 0.08) 100%);
+            border-top: 2px solid rgba(212, 175, 55, 0.6);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.6);
+            position: relative;
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #040d10; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 3px; }
+    </style>
+</head>
+<body class="font-system antialiased selection:bg-gold-500 selection:text-jade-950">
+
+    <!-- Canvas Hiệu ứng hạt linh khí & pháo hoa vàng ngọc -->
+    <canvas id="spiritCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Lớp phủ lóe sáng khi Đột Phá Cảnh Giới -->
+    <div id="flashOverlay" class="fixed inset-0 pointer-events-none z-50"></div>
+
+    <!-- Vòng Trận Pháp Bát Quái Xoay Phía Sau -->
+    <div class="fixed inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden opacity-25">
+        <svg class="w-[580px] h-[580px] md:w-[780px] md:h-[780px] animate-spin-slow text-gold-500" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-width="0.6" stroke-dasharray="4 3"/>
+            <circle cx="100" cy="100" r="85" stroke="#34d399" stroke-width="0.8"/>
+            <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 2"/>
+            <polygon points="100,15 173,142 27,142" stroke="currentColor" stroke-width="0.7" fill="none"/>
+            <polygon points="100,185 173,58 27,58" stroke="#34d399" stroke-width="0.7" fill="none"/>
+            <rect x="40" y="40" width="120" height="120" stroke="currentColor" stroke-width="0.5" transform="rotate(45 100 100)"/>
+            <rect x="40" y="40" width="120" height="120" stroke="#34d399" stroke-width="0.5"/>
+        </svg>
+    </div>
+
+    <!-- Thanh điều khiển nhanh trên cùng (Âm thanh & Tái hiện) -->
+    <header class="relative z-30 max-w-3xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 bg-jade-900/80 border border-gold-500/40 px-3 py-1.5 rounded-full text-xs text-gold-300 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-jade-400 animate-ping"></span>
+            <span class="font-medium tracking-wide">THIÊN ĐẠO HỆ THỐNG v19.0</span>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Nút tái hiện đột phá -->
+            <button id="replayBtn" onclick="triggerBreakthroughSequence()" class="flex items-center gap-1.5 bg-jade-800/90 hover:bg-jade-700 text-gold-300 border border-gold-500/50 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 active:scale-95 shadow-md cursor-pointer" title="Xem lại khoảnh khắc đột phá">
+                <svg class="w-3.5 h-3.5 text-gold-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                </svg>
+                <span>Tái Hiện Đột Phá</span>
+            </button>
+
+            <!-- Nút Bật/Tắt Âm Thanh -->
+            <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-1.5 bg-jade-800/90 hover:bg-jade-700 text-jade-300 border border-jade-500/40 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 active:scale-95 shadow-md cursor-pointer" title="Bật/Tắt âm thanh linh chuông">
+                <span id="soundIcon">🔇</span>
+                <span id="soundLabel" class="hidden sm:inline">Âm Thanh: Tắt</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Nội Dung Chính: Bảng Dữ Liệu Hệ Thống Tu Tiên -->
+    <main class="relative z-20 max-w-3xl mx-auto px-4 py-4 pb-16">
+        
+        <!-- Thông báo hệ thống nổi bật phía trên -->
+        <div id="systemBanner" class="mb-5 rounded-xl border border-jade-400/60 bg-gradient-to-r from-jade-900/95 via-jade-800/95 to-jade-900/95 p-3.5 text-center shadow-lg transition-all duration-500">
+            <p id="systemBannerText" class="text-xs sm:text-sm font-semibold tracking-wide text-jade-300">
+                [HỆ THỐNG ĐANG TỤ KHÍ... CHUẨN BỊ ĐỘT PHÁ BÌNH CẢNH!]
+            </p>
+        </div>
+
+        <!-- BẢNG TRẠNG THÁI TU TIÊN CHÍNH -->
+        <section id="mainStatusPanel" class="cultivation-panel rounded-2xl p-5 sm:p-8 transition-transform duration-300">
+            <!-- 4 góc hoa văn cổ phong -->
+            <div class="corner-ornament corner-tl"></div>
+            <div class="corner-ornament corner-tr"></div>
+            <div class="corner-ornament corner-bl"></div>
+            <div class="corner-ornament corner-br"></div>
+
+            <!-- Tiêu đề Bảng Dữ Liệu -->
+            <div class="text-center border-b border-gold-500/30 pb-5 mb-6">
+                <div class="inline-block px-3 py-0.5 rounded-full bg-gold-500/15 border border-gold-500/40 text-gold-400 text-[11px] uppercase tracking-[0.2em] mb-2">
+                    Bảng Dữ Liệu Tu Chân Giới
+                </div>
+                <h1 class="font-ancient text-2xl sm:text-4xl font-bold text-gold-gradient tracking-wide">
+                    KIM ANH ĐẠO HỮU
+                </h1>
+                <p class="text-xs sm:text-sm text-jade-300/90 mt-1.5 font-medium">
+                    Thiên Kiêu Thế Hệ 2007 • Căn Cốt Tuyệt Thế • Mệnh Cách Nữ Thần
+                </p>
+            </div>
+
+            <!-- Khu vực Cảnh Giới & Thanh Linh Lực Đột Phá -->
+            <div class="bg-jade-950/75 border border-gold-500/40 rounded-xl p-4 sm:p-5 mb-6 relative overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                    <div>
+                        <span class="text-xs uppercase tracking-wider text-slate-400 block">Cảnh Giới Tu Vi Hiện Tại</span>
+                        <div class="flex items-baseline gap-2.5 mt-0.5">
+                            <span id="realmLevelDisplay" class="font-ancient text-2xl sm:text-3xl font-extrabold text-gold-400 transition-all duration-300">
+                                Tầng Thứ 18
+                            </span>
+                            <span id="realmStageBadge" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                                Đỉnh Phong (Sắp Đột Phá)
+                            </span>
+                        </div>
+                    </div>
+                    <div class="sm:text-right">
+                        <span class="text-xs text-slate-400 block">Linh Lực Tích Lũy (EXP)</span>
+                        <span id="expPercentageText" class="text-lg sm:text-xl font-bold text-jade-400 font-mono">99.9%</span>
+                    </div>
+                </div>
+
+                <!-- Thanh tiến trình Linh Lực -->
+                <div class="w-full h-4 bg-jade-900 rounded-full p-0.5 border border-gold-500/40 overflow-hidden shadow-inner">
+                    <div id="expProgressBar" class="h-full rounded-full bg-gradient-to-r from-jade-500 via-jade-400 to-gold-400 transition-all duration-700 ease-out relative" style="width: 99%;">
+                        <div class="absolute inset-0 bg-white/25 animate-pulse"></div>
+                    </div>
+                </div>
+                <p id="realmSubNote" class="text-[11px] text-jade-300/80 mt-2 italic text-right">
+                    * Linh khí thiên địa đang hội tụ về Kim Anh đạo hữu...
+                </p>
+            </div>
+
+            <!-- Bảng Chỉ Số Thuộc Tính -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-7">
+                <!-- Chỉ số 1: Nhan Sắc -->
+                <div class="bg-jade-900/65 border border-gold-500/30 rounded-xl p-3.5 hover:border-gold-400/70 transition-colors">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-semibold text-gold-300 flex items-center gap-1.5">
+                            <span>✨</span> Nhan Sắc Khuynh Thành
+                        </span>
+                        <span class="text-xs font-bold text-pink-300 bg-pink-500/15 px-2 py-0.5 rounded border border-pink-400/30">MAX (∞)</span>
+                    </div>
+                    <div class="w-full h-2 bg-jade-950 rounded-full overflow-hidden mb-1.5">
+                        <div class="h-full w-full bg-gradient-to-r from-pink-400 via-gold-400 to-amber-300"></div>
+                    </div>
+                    <p class="text-xs text-slate-300">Tuyệt thế giai nhân, visual bùng nổ, vạn người mê.</p>
+                </div>
+
+                <!-- Chỉ số 2: Tài Vận & Linh Lực -->
+                <div class="bg-jade-900/65 border border-gold-500/30 rounded-xl p-3.5 hover:border-gold-400/70 transition-colors">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-semibold text-gold-300 flex items-center gap-1.5">
+                            <span>💰</span> Tài Nguyên & Linh Lực
+                        </span>
+                        <span class="text-xs font-bold text-gold-300 bg-gold-500/15 px-2 py-0.5 rounded border border-gold-400/30">DỒI DÀO</span>
+                    </div>
+                    <div class="w-full h-2 bg-jade-950 rounded-full overflow-hidden mb-1.5">
+                        <div class="h-full w-full bg-gradient-to-r from-gold-600 via-gold-400 to-yellow-200"></div>
+                    </div>
+                    <p class="text-xs text-slate-300">Tiền bạc chất thành núi, linh thạch đầy kho.</p>
+                </div>
+
+                <!-- Chỉ số 3: Kháng Kiếp Nạn -->
+                <div class="bg-jade-900/65 border border-gold-500/30 rounded-xl p-3.5 hover:border-gold-400/70 transition-colors">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-semibold text-gold-300 flex items-center gap-1.5">
+                            <span>🛡️</span> Kháng Kiếp Nạn (Thi & Deadline)
+                        </span>
+                        <span class="text-xs font-bold text-jade-300 bg-jade-500/15 px-2 py-0.5 rounded border border-jade-400/30">100% MIỄN NHIỄM</span>
+                    </div>
+                    <div class="w-full h-2 bg-jade-950 rounded-full overflow-hidden mb-1.5">
+                        <div class="h-full w-full bg-gradient-to-r from-emerald-500 to-teal-300"></div>
+                    </div>
+                    <p class="text-xs text-slate-300">Mọi kỳ thi và deadline đều vượt qua nhẹ tựa lông hồng.</p>
+                </div>
+
+                <!-- Chỉ số 4: Mệnh Cách Phi Thăng -->
+                <div class="bg-jade-900/65 border border-gold-500/30 rounded-xl p-3.5 hover:border-gold-400/70 transition-colors">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-semibold text-gold-300 flex items-center gap-1.5">
+                            <span>👑</span> Lộ Trình Phi Thăng
+                        </span>
+                        <span class="text-xs font-bold text-cyan-300 bg-cyan-500/15 px-2 py-0.5 rounded border border-cyan-400/30">THUẬN LỢI</span>
+                    </div>
+                    <div class="w-full h-2 bg-jade-950 rounded-full overflow-hidden mb-1.5">
+                        <div class="h-full w-[95%] bg-gradient-to-r from-cyan-400 to-gold-400"></div>
+                    </div>
+                    <p class="text-xs text-slate-300">Đang tiến thẳng tới cảnh giới "Nữ Thần" vạn người mê.</p>
+                </div>
+            </div>
+
+            <!-- CUỘN THƯ LỜI CHÚC CHÍNH THỨC -->
+            <div class="ancient-scroll rounded-xl p-5 sm:p-6 mb-7 text-center shadow-inner">
+                <div class="flex items-center justify-center gap-2 text-gold-400 text-xs uppercase tracking-[0.2em] mb-3 font-semibold">
+                    <span>❖</span>
+                    <span>Thiên Đạo Chúc Phúc Chiếu Thư</span>
+                    <span>❖</span>
+                </div>
+                <blockquote id="blessingText" class="font-ancient text-base sm:text-xl leading-relaxed text-amber-50 font-medium">
+                    “Chúc mừng <span class="text-gold-400 font-bold">Kim Anh đạo hữu</span> hôm nay chính thức đột phá cảnh giới mới, bước sang <span class="text-jade-300 font-bold">tầng thứ 19 của tu vi</span>! Chúc đạo hữu năm mới linh lực dồi dào, tài nguyên tu luyện (tiền bạc) chất thành núi, dễ dàng vượt qua mọi kiếp nạn (thi cử, deadline), sớm ngày phi thăng thành <span class="text-gold-300 font-bold">'nữ thần' vạn người mê</span>!”
+                </blockquote>
+            </div>
+
+            <!-- KHO TÀNG PHẦN THƯỞNG ĐỘT PHÁ (TÀI NGUYÊN TU LUYỆN) -->
+            <div id="rewardsSection" class="transition-all duration-700">
+                <div class="flex items-center justify-between mb-3.5">
+                    <h2 class="font-ancient text-lg sm:text-xl font-bold text-gold-400 flex items-center gap-2">
+                        <span>🎁</span> Bảo Rương Đột Phá Tầng 19
+                    </h2>
+                    <span id="rewardUnlockBadge" class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-jade-500/20 text-jade-300 border border-jade-400/40">
+                        Đã Mở Khóa Toàn Bộ
+                    </span>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Phần thưởng 1: Nhan sắc khuynh thành -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-jade-900/90 to-jade-800/70 border border-gold-500/40 rounded-xl p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-pink-500/20 border border-pink-400/40 flex items-center justify-center text-xl shrink-0 mt-0.5">
+                                🌸
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-bold text-gold-300 text-sm sm:text-base">Thiên Phú: Nhan Sắc Khuynh Thành</h3>
+                                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-400/30">Vĩnh Viễn</span>
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    Nội tại kích hoạt: Khí chất tiên tử ngời ngời, đi tới đâu tỏa sáng tới đó, tự động thu hút may mắn và ánh nhìn ngưỡng mộ.
+                                </p>
+                            </div>
+                        </div>
+                        <span class="text-xs font-semibold text-jade-300 shrink-0 self-end sm:self-center">✔ Đã Trang Bị</span>
+                    </div>
+
+                    <!-- Phần thưởng 2: Tài nguyên tu luyện - Kế toán tài chính -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-jade-900/90 to-jade-800/70 border border-gold-500/50 rounded-xl p-4 hover:border-gold-400 transition-all group">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-xl shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                                📜
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-bold text-gold-300 text-sm sm:text-base">Bí Kíp Tu Luyện: Kế Toán Tài Chính</h3>
+                                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-gold-500/20 text-gold-300 border border-gold-400/40">Thượng Cổ Chân Kinh</span>
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    Tài nguyên giúp đạo hữu lĩnh ngộ đạo lý ngân lượng, hóa giải kiếp nạn môn học, bách chiến bách thắng mọi kỳ thi.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1dMFwdnWhlGBamT-3VdfZ4cncFcFmhQlj?fbclid=IwY2xjawR0FDtleHRuA2FlbQIxMABicmlkETFYVGc2NEN5UGdFaW9rSFhDc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHliV0f7mXBmJKnRd-r7vcx_09T0i_jCtdewxdJ07kxaVErK-0vlEQDoJjjoY_aem_crUKlG63l79lEeBVzs6q5g" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-gradient-to-r from-gold-600 to-gold-500 hover:from-gold-500 hover:to-gold-400 text-jade-950 font-bold text-xs sm:text-sm shadow-md hover:shadow-gold-500/30 transition-all active:scale-95 shrink-0">
+                            <span>Lĩnh Ngộ Bí Kíp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Phần thưởng 3: Tài nguyên tu luyện - Toán tài chính -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-jade-900/90 to-jade-800/70 border border-gold-500/50 rounded-xl p-4 hover:border-gold-400 transition-all group">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-lg bg-jade-500/20 border border-jade-400/50 flex items-center justify-center text-xl shrink-0 mt-0.5 group-hover:scale-110 transition-transform">
+                                🔮
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h3 class="font-bold text-gold-300 text-sm sm:text-base">Bí Kíp Tu Luyện: Toán Tài Chính</h3>
+                                    <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-jade-500/20 text-jade-300 border border-jade-400/40">Tiên Gia Tâm Pháp</span>
+                                </div>
+                                <p class="text-xs text-slate-300 mt-1">
+                                    Tâm pháp tính toán thiên cơ, dòng tiền và lãi suất, trợ lực đạo hữu đắc đạo thành tiên, điểm số cao chót vót.
+                                </p>
+                            </div>
+                        </div>
+                        <a href="https://drive.google.com/drive/folders/1m3h8aKdDotEymbf-sqCaRNFKyDqyzNY_?fbclid=IwY2xjawR0FFNleHRuA2FlbQIxMABicmlkETFYVGc2NEN5UGdFaW9rSFhDc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHrC1zGy3PHZS2bQm5dzeZsxE5AWPqqJlrvJoDUnGAUjIMkziii_861UGvzwo_aem_begso4jm0TooG-EXB6jevw" 
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-gradient-to-r from-jade-500 to-jade-400 hover:from-jade-400 hover:to-jade-300 text-jade-950 font-bold text-xs sm:text-sm shadow-md hover:shadow-jade-400/30 transition-all active:scale-95 shrink-0">
+                            <span>Lĩnh Ngộ Tâm Pháp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút Nhận Toàn Bộ Linh Khí & Chúc Mừng -->
+            <div class="mt-8 text-center">
+                <button id="celebrateBtn" onclick="celebrateFullPower()" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 via-amber-400 to-gold-500 hover:from-gold-400 hover:to-amber-300 text-jade-950 font-extrabold text-sm sm:text-base tracking-wide shadow-lg shadow-gold-500/25 transition-all duration-200 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer">
+                    ✨ TIẾP NHẬN LINH KHÍ & CHÚC MỪNG TUỔI 19 ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- Hộp thông báo Toast (Thay thế alert) -->
+        <div id="customToast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-4 w-[90%] max-w-md">
+            <div class="bg-jade-900/95 border border-gold-400 text-amber-100 px-4 py-3 rounded-xl shadow-2xl text-center text-xs sm:text-sm font-medium backdrop-blur-md">
+                <span id="toastMessage">Chúc mừng Kim Anh đạo hữu!</span>
+            </div>
+        </div>
+
+        <footer class="text-center mt-8 text-xs text-slate-400/80">
+            <p>Được chế tác đặc biệt dành riêng cho <span class="text-gold-400 font-semibold">Kim Anh (2007)</span> nhân dịp đột phá Tầng 19 🌸</p>
+        </footer>
+    </main>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. HỆ THỐNG ÂM THANH TỔNG HỢP (WEB AUDIO API) - KHÔNG CẦN FILE MP3 NGOÀI
+         * ============================================================================
+         */
+        let audioCtx = null;
+        let soundEnabled = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (soundEnabled) {
+                initAudio();
+                icon.textContent = '🔊';
+                label.textContent = 'Âm Thanh: Bật';
+                playChimeSound(523.25, 0.4); // Nốt C5 nhẹ nhàng
+                showToast('Đã khai mở Linh Âm Hệ Thống!');
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Âm Thanh: Tắt';
+            }
+        }
+
+        // Phát tiếng chuông ngân thanh thoát
+        function playChimeSound(freq = 587.33, duration = 1.2) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                
+                gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Bỏ qua nếu trình duyệt chặn autoplay âm thanh trước khi người dùng tương tác
+            }
+        }
+
+        // Hợp âm đột phá cảnh giới hùng tráng
+        function playBreakthroughFanfare() {
+            if (!soundEnabled) return;
+            const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51]; // C5, E5, G5, C6, E6
+            notes.forEach((freq, idx) => {
+                setTimeout(() => playChimeSound(freq, 1.5), idx * 110);
+            });
+        }
+
+        /**
+         * ============================================================================
+         * 2. CANVAS HIỆU ỨNG HẠT LINH KHÍ & PHÁO HOA ĐỘT PHÁ
+         * ============================================================================
+         */
+        const canvas = document.getElementById('spiritCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let burstParticles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // Hạt linh khí bay lơ lửng nền
+        class SpiritParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + Math.random() * 100;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = Math.random() * 0.8 + 0.3;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.alpha = Math.random() * 0.6 + 0.2;
+                // Màu vàng kim hoặc ngọc lục bảo
+                this.color = Math.random() > 0.45 ? '245, 215, 110' : '52, 211, 153';
+            }
+            update() {
+                this.y -= this.speedY;
+                this.x += this.speedX + Math.sin(this.y * 0.015) * 0.3;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.alpha})`;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = `rgba(${this.color}, 0.8)`;
+                ctx.fill();
+            }
+        }
+
+        // Hạt bùng nổ khi đột phá hoặc bấm chúc mừng
+        class BurstParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 7 + 2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.size = Math.random() * 4 + 1.5;
+                this.life = 1.0;
+                this.decay = Math.random() * 0.02 + 0.012;
+                const palette = ['253, 230, 138', '212, 175, 55', '52, 211, 153', '244, 114, 182'];
+                this.color = palette[Math.floor(Math.random() * palette.length)];
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vy += 0.08; // Trọng lực nhẹ
+                this.vx *= 0.98;
+                this.life -= this.decay;
+            }
+            draw() {
+                if (this.life <= 0) return;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(${this.color}, ${this.life})`;
+                ctx.shadowBlur = 12;
+                ctx.shadowColor = `rgba(${this.color}, 0.9)`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(70, Math.floor(window.innerWidth / 15));
+            for (let i = 0; i < count; i++) {
+                const p = new SpiritParticle();
+                p.y = Math.random() * canvas.height;
+                particles.push(p);
+            }
+        }
+
+        function spawnBurst(x, y, count = 75) {
+            for (let i = 0; i < count; i++) {
+                burstParticles.push(new BurstParticle(x, y));
+            }
+        }
+
+        function animateCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            for (let i = burstParticles.length - 1; i >= 0; i--) {
+                burstParticles[i].update();
+                burstParticles[i].draw();
+                if (burstParticles[i].life <= 0) {
+                    burstParticles.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(animateCanvas);
+        }
+
+        /**
+         * ============================================================================
+         * 3. KỊCH BẢN TỰ ĐỘNG ĐỘT PHÁ CẢNH GIỚI (TẦNG 18 -> TẦNG 19)
+         * ============================================================================
+         */
+        let breakthroughTimer1 = null;
+        let breakthroughTimer2 = null;
+
+        function triggerBreakthroughSequence() {
+            // Xóa timer cũ nếu người dùng bấm tái hiện liên tục
+            clearTimeout(breakthroughTimer1);
+            clearTimeout(breakthroughTimer2);
+
+            const panel = document.getElementById('mainStatusPanel');
+            const banner = document.getElementById('systemBanner');
+            const bannerText = document.getElementById('systemBannerText');
+            const levelDisplay = document.getElementById('realmLevelDisplay');
+            const stageBadge = document.getElementById('realmStageBadge');
+            const expText = document.getElementById('expPercentageText');
+            const expBar = document.getElementById('expProgressBar');
+            const subNote = document.getElementById('realmSubNote');
+            const flash = document.getElementById('flashOverlay');
+
+            // Giai đoạn 1: Trạng thái Tầng 18 Đỉnh Phong đang tụ khí (99.9%)
+            levelDisplay.textContent = 'Tầng Thứ 18';
+            levelDisplay.className = 'font-ancient text-2xl sm:text-3xl font-extrabold text-amber-300 transition-all duration-300';
+            stageBadge.textContent = 'Đỉnh Phong (Đang Tụ Khí)';
+            stageBadge.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40';
+            expText.textContent = '99.9%';
+            expBar.style.width = '99%';
+            subNote.textContent = '* Linh khí thiên địa đang điên cuồng hội tụ, chuẩn bị phá vỡ bình cảnh...';
+            bannerText.textContent = '[CẢNH BÁO HỆ THỐNG: KIM ANH ĐẠO HỮU ĐANG XUNG KÍCH BÌNH CẢNH TẦNG 19!]';
+            banner.className = 'mb-5 rounded-xl border border-amber-400/70 bg-amber-950/80 p-3.5 text-center shadow-lg transition-all duration-300';
+
+            // Hiệu ứng rung nhẹ tụ khí
+            panel.classList.add('animate-shake-gather');
+            flash.classList.remove('breakthrough-flash');
+
+            // Giai đoạn 2: Bùng nổ Đột Phá sau 1.3 giây
+            breakthroughTimer1 = setTimeout(() => {
+                panel.classList.remove('animate-shake-gather');
+                
+                // Kích hoạt lóe sáng màn hình
+                void flash.offsetWidth; // Force reflow
+                flash.classList.add('breakthrough-flash');
+
+                // Cập nhật lên Tầng 19
+                levelDisplay.textContent = 'Tầng Thứ 19';
+                levelDisplay.className = 'font-ancient text-3xl sm:text-4xl font-extrabold text-gold-gradient scale-105 transition-all duration-500';
+                stageBadge.textContent = 'Viên Mãn • Đột Phá Thành Công';
+                stageBadge.className = 'px-2.5 py-0.5 text-xs font-bold rounded-md bg-jade-500/25 text-jade-300 border border-jade-400/60 shadow-sm';
+                
+                expText.textContent = '100% (MAX)';
+                expBar.style.width = '100%';
+                subNote.textContent = '✔ Chúc mừng đạo hữu đã bước sang cảnh giới mới rực rỡ hơn!';
+
+                bannerText.textContent = '🎉 [TING! CHÚC MỪNG KIM ANH ĐẠO HỮU ĐỘT PHÁ THÀNH CÔNG TẦNG THỨ 19!] 🎉';
+                banner.className = 'mb-5 rounded-xl border border-gold-400 bg-gradient-to-r from-jade-900 via-emerald-900/90 to-jade-900 p-3.5 text-center shadow-xl shadow-jade-500/20 transition-all duration-500';
+
+                // Bắn pháo hoa linh khí 3 điểm trên màn hình
+                spawnBurst(canvas.width * 0.5, canvas.height * 0.35, 90);
+                setTimeout(() => spawnBurst(canvas.width * 0.25, canvas.height * 0.45, 50), 200);
+                setTimeout(() => spawnBurst(canvas.width * 0.75, canvas.height * 0.45, 50), 350);
+
+                playBreakthroughFanfare();
+            }, 1300);
+        }
+
+        // Nút chúc mừng & bắn pháo hoa toàn màn hình
+        function celebrateFullPower() {
+            if (!soundEnabled) {
+                // Tự động bật âm thanh khi người dùng chủ động bấm nút chúc mừng
+                soundEnabled = true;
+                document.getElementById('soundIcon').textContent = '🔊';
+                document.getElementById('soundLabel').textContent = 'Âm Thanh: Bật';
+            }
+            playBreakthroughFanfare();
+
+            // Bắn nhiều đợt pháo hoa vàng ngọc
+            spawnBurst(canvas.width * 0.5, canvas.height * 0.5, 100);
+            setTimeout(() => spawnBurst(canvas.width * 0.2, canvas.height * 0.3, 65), 180);
+            setTimeout(() => spawnBurst(canvas.width * 0.8, canvas.height * 0.3, 65), 320);
+            setTimeout(() => spawnBurst(canvas.width * 0.35, canvas.height * 0.65, 65), 480);
+            setTimeout(() => spawnBurst(canvas.width * 0.65, canvas.height * 0.65, 65), 620);
+
+            showToast('✨ Đã tiếp nhận 100% Linh Khí Tuổi 19! Chúc Kim Anh đạo hữu vạn sự như ý, nhan sắc đỉnh cao! ✨');
+        }
+
+        // Hiển thị thông báo nhỏ (Toast)
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('customToast');
+            const toastMsg = document.getElementById('toastMessage');
+            toastMsg.textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 3800);
+        }
+
+        // Khởi chạy toàn bộ hệ thống khi tải trang xong
+        window.onload = function () {
+            initParticles();
+            animateCanvas();
+            triggerBreakthroughSequence();
+        };
+    </script>
+</body>
+</html>
